@@ -1,16 +1,15 @@
-# mkdocs-callouts
-[![Build Status](https://img.shields.io/github/actions/workflow/status/sondregronas/mkdocs-callouts/CI.yml?branch=main)](https://github.com/sondregronas/mkdocs-callouts/)
-[![GitHub latest commit](https://img.shields.io/github/last-commit/sondregronas/mkdocs-callouts)](https://github.com/sondregronas/mkdocs-callouts/commit/)
-[![PyPi](https://img.shields.io/pypi/v/mkdocs-callouts)](https://pypi.org/project/mkdocs-callouts/)
-![MIT license](https://img.shields.io/github/license/sondregronas/mkdocs-callouts)
-[![codecov](https://codecov.io/gh/sondregronas/mkdocs-callouts/branch/main/graph/badge.svg?token=N5IDI7Q4NZ)](https://codecov.io/gh/sondregronas/mkdocs-callouts)
+# mkdocs-callouts-codeblock
 
-A simple plugin that converts Obsidian style callouts and converts them into mkdocs supported ['admonitions'](https://squidfunk.github.io/mkdocs-material/reference/admonitions/) (a.k.a. callouts).
+Based on the mkdocs-callouts extension.
+
+## Dependency package
+
+Obsidian-Plugin: codeblock-customizer
 
 ## Setup
 Install the plugin using pip:
 
-`pip install mkdocs-callouts`
+`pip install mkdocs-callouts-codeblock`
 
 Activate the plugin in `mkdocs.yml`, note that some markdown_extensions are required for this plugin to function correctly:
 
@@ -23,7 +22,7 @@ markdown_extensions:
 
 plugins:
   - search
-  - callouts
+  - callouts-codeblock
 ```
 
 > **Note:** If you have no `plugins` entry in your config file yet, you'll likely also want to add the `search` plugin. MkDocs enables it by default if there is no `plugins` entry set, but now you have to enable it explicitly.
@@ -42,6 +41,50 @@ and turns it into:
     Allowing you to edit your notes
     with confidence using Obsidian.
 ```
+
+mkdocs-codeblock converts the following:
+
+```js file:packages\locales\src\langs\zh-CN\authentication.json hl="13,14" ln="1" group="中英语言" tag="中文"
+{
+  "welcomeBack": "欢迎回来",
+  "pageTitle": "测试项目系统",
+  "pageDesc": "更快、更简单、更安全的测试项目系统",
+  ...
+  }
+```
+```js file:packages\locales\src\langs\en-US\authentication.json hl="13,14" ln="11" group="中英语言" tag="English"
+{
+  "welcomeBack": "Welcome Back",
+  "pageTitle": "Test System",
+  "pageDesc": "Faster, simpler and safer Test projects",
+  ...
+}
+```
+
+and turns it into:
+
+=== "中文"
+
+    ```js title="packages\locales\src\langs\zh-CN\authentication.json" hl_lines="3 4" linenums="11" 
+    {
+      "welcomeBack": "欢迎回来",
+      "pageTitle": "测试项目系统",
+      "pageDesc": "更快、更简单、更安全的测试项目系统",
+      ...
+      }
+    ```
+
+=== "English"
+
+    ```js title="packages\locales\src\langs\en-US\authentication.json" hl_lines="3 4" linenums="11" 
+    {
+      "welcomeBack": "Welcome Back",
+      "pageTitle": "Test System",
+      "pageDesc": "Faster, simpler and safer Test projects",
+      ...
+    }
+    ```
+
 
 ### Foldable blocks
 Foldable blocks are also supported. (`> [!INFO]- Foldable closed by default`, `> [!INFO]+ Foldable open by default`)
