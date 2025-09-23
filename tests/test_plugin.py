@@ -1,5 +1,5 @@
-from mkdocs_callouts.plugin import CalloutsPlugin
-from mkdocs_callouts.utils import CalloutParser
+from mkdocs_callouts_codeblock.plugin import CalloutsPlugin
+from mkdocs_callouts_codeblock.utils import CalloutParser
 
 
 def convert(input: str) -> str:

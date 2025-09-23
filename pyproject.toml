@@ -3,8 +3,8 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mkdocs-callouts"
-version = "1.16.0"
+name = "mkdocs-callouts-codeblock"
+version = "1.16.1"
 keywords = ["mkdocs", "mkdocs-plugin", "markdown", "callouts", "admonitions", "obsidian"]
 description = "A simple plugin that converts Obsidian style callouts and converts them into mkdocs supported 'admonitions' (a.k.a. callouts)."
 readme = "README.md"
@@ -26,11 +26,11 @@ dependencies = [
 ]
 
 [project.urls]
-homepage = "https://github.com/sondregronas/mkdocs-callouts"
-documentation = "https://github.com/sondregronas/mkdocs-callouts"
-repository = "https://github.com/sondregronas/mkdocs-callouts"
-issues = "https://github.com/sondregronas/mkdocs-callouts/issues"
-funding = "https://github.com/sponsors/sondregronas"
+homepage = "https://github.com/yimoyuyan/mkdocs-callouts-codeblock"
+documentation = "https://github.com/yimoyuyan/mkdocs-callouts-codeblock"
+repository = "https://github.com/yimoyuyan/mkdocs-callouts-codeblock"
+issues = "https://github.com/yimoyuyan/mkdocs-callouts-codeblock/issues"
+funding = "https://github.com/yimoyuyan/mkdocs-callouts-codeblock"
 
 [project.optional-dependencies]
 tests = [
@@ -38,4 +38,4 @@ tests = [
 ]
 
 [project.entry-points."mkdocs.plugins"]
-callouts = "mkdocs_callouts.plugin:CalloutsPlugin"
+callouts-codeblock = "mkdocs_callouts_codeblock.plugin:CalloutsPlugin"

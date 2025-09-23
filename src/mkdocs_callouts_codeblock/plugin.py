@@ -1,7 +1,7 @@
 from mkdocs.plugins import BasePlugin
 from mkdocs.config import config_options
 
-from mkdocs_callouts.utils import CalloutParser
+from mkdocs_callouts_codeblock.utils import CalloutParser
 
 
 class CalloutsPlugin(BasePlugin):
