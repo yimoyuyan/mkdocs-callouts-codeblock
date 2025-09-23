@@ -22,7 +22,7 @@ markdown_extensions:
 
 plugins:
   - search
-  - callouts-codeblock
+  - callouts
 ```
 
 > **Note:** If you have no `plugins` entry in your config file yet, you'll likely also want to add the `search` plugin. MkDocs enables it by default if there is no `plugins` entry set, but now you have to enable it explicitly.
@@ -44,7 +44,7 @@ and turns it into:
 
 mkdocs-codeblock converts the following:
 
-```js file:packages\locales\src\langs\zh-CN\authentication.json hl="13,14" ln="1" group="中英语言" tag="中文"
+```js file:packages\locales\src\langs\zh-CN\authentication.json hl="13,14" ln="1" group="中英语言" tab="中文"
 {
   "welcomeBack": "欢迎回来",
   "pageTitle": "测试项目系统",
@@ -52,7 +52,7 @@ mkdocs-codeblock converts the following:
   ...
   }
 ```
-```js file:packages\locales\src\langs\en-US\authentication.json hl="13,14" ln="11" group="中英语言" tag="English"
+```js file:packages\locales\src\langs\en-US\authentication.json hl="13,14" ln="11" group="中英语言" tab="English"
 {
   "welcomeBack": "Welcome Back",
   "pageTitle": "Test System",

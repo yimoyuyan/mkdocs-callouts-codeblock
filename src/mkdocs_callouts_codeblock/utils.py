@@ -16,7 +16,7 @@ CALLOUT_CONTENT_SYNTAX_REGEX = re.compile(r"^(\s*)((?:> ?)+)")
 
 def convert_tagged_codeblocks_to_mkdocs_tabs(md_text: str) -> str:
     """
-    将 Obsidian 带 tag 的代码块转为 mkdocs-material 的多标签代码块。
+    将 Obsidian 带 tab 的代码块转为 mkdocs-material 的多标签代码块。
     支持自动分组，连续的同组代码块合并为同一个多标签块。
     """
     import re
@@ -115,14 +115,14 @@ def convert_tagged_codeblocks_to_mkdocs_tabs(md_text: str) -> str:
         return params
 
     while i < len(lines):
-        # 匹配所有代码块（无论是否带tag）
+        # 匹配所有代码块（无论是否带tab）
         m = re.match(r'^```(\w+)((?: [^`]*)?)', lines[i])
         if m:
             lang = m.group(1)
             param_str = m.group(2)
-            # 提取 tag（如有）
-            tag_match = re.search(r'tag="([^"]+)"', param_str)
-            tag = tag_match.group(1) if tag_match else None
+            # 提取 tab（如有）
+            tab_match = re.search(r'tab="([^"]+)"', param_str)
+            tab = tab_match.group(1) if tab_match else None
             # 移除 group="..." 字段
             param_str = re.sub(r'group="[^"]*"', '', param_str)
             # 处理 title:xxx, file="xxx" 等
@@ -141,8 +141,9 @@ def convert_tagged_codeblocks_to_mkdocs_tabs(md_text: str) -> str:
             # 跳过代码块结尾
             if i < len(lines) and lines[i].startswith('```'):
                 i += 1
-            if tag:
-                result.append(f'=== "{tag}"\n')
+            if tab:
+                # 带 tab 的代码块，转换为多标签代码块
+                result.append(f'=== "{tab}"\n')
                 result.append('    ```' + lang + (f' {param_out}' if param_out else ''))
                 for l in code_lines:
                     result.append('    ' + l)

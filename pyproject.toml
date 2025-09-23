@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mkdocs-callouts-codeblock"
-version = "1.16.2"
+version = "1.16.5"
 keywords = ["mkdocs", "mkdocs-plugin", "markdown", "callouts", "admonitions", "obsidian"]
 description = "A simple plugin that converts Obsidian style callouts and converts them into mkdocs supported 'admonitions' (a.k.a. callouts)."
 readme = "README.md"
@@ -38,4 +38,4 @@ tests = [
 ]
 
 [project.entry-points."mkdocs.plugins"]
-callouts-codeblock = "mkdocs_callouts_codeblock.plugin:CalloutsPlugin"
+callouts = "mkdocs_callouts_codeblock.plugin:CalloutsPlugin"
